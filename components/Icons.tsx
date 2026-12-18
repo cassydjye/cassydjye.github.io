@@ -2,6 +2,22 @@ type IconProps = {
   size?: number;
 };
 
+export function Spark({ size = 22 }: IconProps) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 32 32" width={size} height={size} fill="currentColor">
+      <path d="M16 0C17.9 12.7 19.3 14.1 32 16 19.3 17.9 17.9 19.3 16 32 14.1 19.3 12.7 17.9 0 16 12.7 14.1 14.1 12.7 16 0Z" />
+    </svg>
+  );
+}
+
+export function ArrowDown({ size = 21 }: IconProps) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="none">
+      <path d="M12 3v17m-7-7 7 7 7-7" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export function ArrowUpRight({ size = 18 }: IconProps) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="none">

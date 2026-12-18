@@ -1,0 +1,134 @@
+.journal {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.journal-book {
+  position: absolute;
+  inset: 8% 21% 14%;
+  transform: rotate(-7deg);
+  perspective: 185cqw;
+  perspective-origin: left center;
+  background: #48230f;
+  border-radius: 6% 9% 9% 6%;
+  box-shadow: inset 0 -1cqw 1cqw #210c05, 0 2cqw 2cqw #37170459, 2cqw 6cqw 10cqw -2cqw #36190259;
+}
+
+.journal-ribbon {
+  position: absolute;
+  right: 23%;
+  width: 16%;
+  top: 89%;
+  height: 30%;
+  transform: rotate(-4deg);
+  background: linear-gradient(#320f04 12%, transparent 55%),
+    linear-gradient(90deg, #772407, #ae4218 18%, #d56327 60%, #8d290e);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 77%, 0 100%);
+}
+
+.journal-edges {
+  position: absolute;
+  inset: 3% 3% 2.5% 7%;
+  border-radius: 2% 5% 6% 4%;
+  background: repeating-linear-gradient(#a56435, #fff2c0 .55cqw, #e0b477 1.15cqw);
+  box-shadow: inset 1.4cqw 0 2.5cqw #653316;
+}
+
+.journal-turn {
+  position: absolute;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.journal-cover { inset: 0 0 7%; }
+.journal-leaf, .journal-end { position: absolute; inset: 2% 3% 8.5% 0; }
+.journal-recto, .journal-verso {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.journal-verso { transform: rotateY(180deg); }
+
+.journal-leather {
+  border-radius: 6% 9% 9% 6%;
+  color: #ffda8b;
+  background:
+    linear-gradient(90deg, #2e140a, #a1562b 4%, #642d13 9%, #3b190e 11%, #c782485e 13%, transparent 17%),
+    repeating-linear-gradient(45deg, #42180b28, transparent .45cqw, #ffdb9010 .65cqw),
+    repeating-linear-gradient(-40deg, #210c061c, transparent .62cqw),
+    radial-gradient(ellipse at 32% 5%, #a6582d, #743716 58%, #42190b);
+  box-shadow: inset 0 .7cqw .85cqw #f6bf7c99, inset 0 0 0 .5cqw #34180a,
+    inset -.7cqw -1.3cqw 1.9cqw #230b06b3, 0 1.3cqw 1.4cqw #210901a1;
+}
+
+.journal-leather::before, .journal-leather::after {
+  content: '';
+  position: absolute;
+  inset: 6% 7% 6% 18%;
+  border: .46cqw solid #ecb866;
+  border-radius: 1% 7% 7% 1%;
+  box-shadow: 0 .45cqw #2f10087d;
+}
+.journal-leather::after {
+  inset: 8.5% 10% 8.5% 21%;
+  border-width: .28cqw;
+  opacity: .65;
+}
+.journal-compass {
+  position: absolute;
+  width: 62%;
+  height: auto;
+  left: 24.5%;
+  top: 50%;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 .55cqw .25cqw #381407);
+}
+.journal-leather.journal-verso {
+  border-radius: 9% 4% 4% 9%;
+  background: #6f3318;
+}
+.journal-leather.journal-verso::before {
+  inset: 3% 0 3% 3%;
+  background: #d7ae77;
+  border-radius: 6% 0 0 6%;
+}
+.journal-leather.journal-verso::after { display: none; }
+
+.journal-page {
+  --gutter-direction: to right;
+  border-radius: 0 5% 5% 0;
+  background: linear-gradient(var(--gutter-direction), #91603880, transparent 17%),
+    linear-gradient(138deg, #fcf3df, #f8e9c9 62%, #edcd98);
+  box-shadow: 0 .65cqw 1.5cqw #441e0e5e, inset 0 0 0 .3cqw #af824c;
+}
+.journal-page.journal-verso {
+  --gutter-direction: to left;
+  border-radius: 5% 0 0 5%;
+}
+.journal-leaf .journal-page::before {
+  content: '';
+  position: absolute;
+  inset: 68% 16% 12%;
+  background: repeating-linear-gradient(#8f502667 0 .38cqw, transparent .4cqw 3.7cqw);
+}
+.journal-sketch {
+  position: absolute;
+  inset: 15% 11% auto;
+  width: 78%;
+  height: auto;
+  color: #733714;
+  stroke-width: 1.8;
+}
+.journal-end::before {
+  content: '';
+  position: absolute;
+  inset: 13% 13% 13% 16%;
+  border-radius: 50% 50% 3% 3% / 40% 40% 2% 2%;
+  background: #9c6032 url('/images/fougeres.webp') center / cover;
+  outline: .36cqw solid #9a5d2f;
+  outline-offset: 1.1cqw;
+}

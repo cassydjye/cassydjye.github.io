@@ -1,204 +1,100 @@
-'use client';
+import { Journey } from '@/components/Journey';
+import { NextStop } from '@/components/Transitions';
+import { Hero } from '@/components/Hero';
+import { Projects } from '@/components/Projects';
+import { ArrowDown, ArrowUpRight, GithubIcon, Spark } from '@/components/Icons';
+import './portfolio.css';
+import './journey.css';
 
-import { useEffect, useState } from 'react';
-import { getSupabaseClient } from '@/lib/supabase/client';
-import { starterProjects } from '@/lib/projects/starter';
-import type { PortfolioProject } from '@/lib/supabase/types';
-import { Header } from '@/components/Header';
-import { ArrowUpRight, GithubIcon, LinkedinIcon } from '@/components/Icons';
-import { ProjectVisual } from '@/components/ProjectVisual';
+const cv = '/CV_Seedjye_Malbrouck_2027.pdf';
+const github = 'https://github.com/cassydjye';
+const linkedin = 'https://www.linkedin.com/in/seedjye-malbrouck-99401934a/';
 
-const skillGroups = [
-  { label: 'Languages', value: 'C, Python, JavaScript, Kotlin' },
-  { label: 'Front-end', value: 'HTML, CSS, React, Next.js' },
-  { label: 'Tools', value: 'Git, GitHub, Linux, VS Code, Trello' },
-  { label: 'Practices', value: 'Teamwork, version control, technical support' },
+const experiences = [
+  {
+    title: 'Lycée Sarda Garriga',
+    role: 'Baccalauréat général',
+    cadence: '2024',
+    description: 'J’ai choisi les spécialités « Mathématiques » et « Numérique et sciences informatiques » (NSI).',
+  },
+  {
+    title: 'Ambassadrice Epitech',
+    role: 'Programme TekTek · La Réunion',
+    cadence: 'Depuis oct. 2024',
+    description: 'Je représente mon école lors des forums et des journées portes ouvertes. J’explique la pédagogie par projets aux futurs étudiants et à leurs familles.',
+  },
+  {
+    title: 'Mairie de Saint-André',
+    role: 'Stage en développement informatique à la Direction des systèmes d’information (DSI)',
+    cadence: 'Juil. – déc. 2025',
+    description: 'J’ai repensé le portail interne de la mairie et développé une application mobile pour les agents et les administrateurs. J’ai aussi créé un annuaire qui tient compte de la hiérarchie des services et des droits d’accès.',
+  },
+  {
+    title: 'Mairie de Saint-André',
+    role: 'Stage en développement web et mobile à la DSI',
+    cadence: 'Sept. 2026 – févr. 2027 · 2 jours par semaine',
+    description: 'Je recueille les besoins des agents et je transforme leurs demandes en fonctionnalités. Je développe des outils pour gérer les astreintes, enregistrer les dons et les prêts de matériel, visualiser les périodes de stage et suivre les bons de commande. J’ai aussi mis à jour l’application qui aide les électeurs à trouver leur bureau de vote.',
+  },
 ];
 
 export default function Home() {
-  const [projects, setProjects] = useState<PortfolioProject[]>(starterProjects);
-  useEffect(() => {
-    let active = true;
-    try {
-      getSupabaseClient().from('projects').select('*').eq('published', true)
-        .order('display_order', { ascending: true }).then(({ data, error }) => {
-          if (active && !error && data) setProjects(data as PortfolioProject[]);
-          if (error) console.error('Could not load portfolio projects:', error.message);
-        });
-    } catch (error) {
-      // Keep starter projects visible if public Supabase configuration is unavailable.
-      console.error('Portfolio project connection unavailable:', error);
-    }
-    return () => { active = false; };
-  }, []);
   return (
-    <>
-      <Header />
+    <Journey>
+      <Hero />
+      <Projects />
 
-      <main id="top">
-        <section className="hero shell" aria-labelledby="hero-title">
-          <div className="hero-main">
-            <p className="eyebrow">Software development student · La Réunion</p>
-            <h1 id="hero-title">Seedjye<br />Malbrouck</h1>
-            <p className="hero-intro">
-              I build practical software, from low-level C programs to web and Android applications. I am currently in my second year at Epitech La Réunion.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-dark" href="#projects">
-                See my work <ArrowUpRight />
-              </a>
-              <a className="text-link" href="https://github.com/cassydjye" target="_blank" rel="noreferrer">
-                GitHub profile <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
-
-          <aside className="hero-note" aria-label="Current profile summary">
-            <p className="note-label">Currently</p>
-            <dl>
-              <div>
-                <dt>Studying</dt>
-                <dd>Epitech La Réunion</dd>
-              </div>
-              <div>
-                <dt>Working with</dt>
-                <dd>C, web &amp; mobile</dd>
-              </div>
-              <div>
-                <dt>Also doing</dt>
-                <dd>TekTek ambassador</dd>
-              </div>
-            </dl>
-          </aside>
-        </section>
-
-        <section className="section section-about" id="about">
-          <div className="shell section-grid">
-            <div>
-              <p className="section-index">About</p>
-            </div>
-            <div className="about-copy">
-              <h2>Learning by building things that actually work.</h2>
-              <div className="two-columns">
-                <p>
-                  At Epitech, most of my progress comes from project-based learning. Rebuilding familiar tools from scratch has taught me to understand what happens underneath an interface, not only how to use it.
-                </p>
-                <p>
-                  I also enjoy the human side of technology. As a TekTek ambassador, I present the school during events, and during my internship in a city IT department I helped users while developing an internal employee directory.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-projects" id="projects">
-          <div className="shell">
-            <div className="section-heading">
-              <p className="section-index">Selected projects</p>
-              <h2>A few things I have built.</h2>
-            </div>
-
-            <div className="project-list">
-              {projects.map((project) => (
-                <article className="project" key={project.title}>
-                  <div className="project-copy">
-                    <p className="project-number">{String(projects.indexOf(project) + 1).padStart(2, '0')}</p>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <ul className="tag-list" aria-label="Technologies used">
-                      {project.technologies.map((tag) => <li key={tag}>{tag}</li>)}
-                    </ul>
-                    <a className="project-link" href={project.demo_url || project.github_url || "#projects"} target="_blank" rel="noreferrer">
-                      {project.demo_url ? "Open project" : "View repository"} <ArrowUpRight size={17} />
-                    </a>
-                  </div>
-                  <ProjectVisual imageUrl={project.image_url} title={project.title} kind={project.slug === "egirls" ? "girls" : "terminal"} />
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="section section-experience" id="experience">
-          <div className="shell section-grid">
-            <div>
-              <p className="section-index">Experience</p>
-            </div>
-            <div>
-              <div className="experience-item">
+      <section id="experience" className="experience" tabIndex={-1} aria-labelledby="experience-title">
+        <div className="shell section-inner">
+          <h1 className="section-title" id="experience-title" data-reveal>Mon <em>parcours</em></h1>
+          <div className="timeline">
+            {experiences.map(item => (
+              <article key={item.cadence} data-reveal>
                 <div>
-                  <h3>Web development internship</h3>
-                  <p className="experience-place">City IT department</p>
+                  <h2>{item.title}</h2>
+                  <p>{item.role}</p>
+                  <span className="kicker">{item.cadence}</span>
                 </div>
-                <p>
-                  Built an internal employee directory with card views, search, sorting and authentication. I also answered calls and helped users with day-to-day technical issues.
-                </p>
-              </div>
-              <div className="experience-item">
-                <div>
-                  <h3>TekTek ambassador</h3>
-                  <p className="experience-place">Epitech La Réunion</p>
-                </div>
-                <p>
-                  Represent the school during open days, forums and presentations, and explain the Epitech learning model to future students and their families.
-                </p>
-              </div>
-              <div className="experience-item">
-                <div>
-                  <h3>Android team project</h3>
-                  <p className="experience-place">Kotlin · Android Studio</p>
-                </div>
-                <p>
-                  Contributed to a mobile and tablet application using GitHub for collaboration, shared branches and version control throughout the project.
-                </p>
-              </div>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <NextStop to="about" />
+      </section>
+
+      <section id="about" className="about" tabIndex={-1} aria-labelledby="about-title">
+        <div className="shell section-inner">
+          <div className="about-visual" data-reveal>
+            <img src="/images/fougeres.webp" width="504" height="504" alt="" loading="lazy" />
+            <Spark size={90} />
+          </div>
+          <div data-reveal>
+            <h1 className="section-title" id="about-title">À <em>propos</em></h1>
+            <p>Étudiante en troisième année à Epitech La Réunion, j’aime imaginer et concevoir des sites web. Pour ce portfolio, je voulais qu’on prenne le téléphérique pour découvrir mes projets et qu’on ouvre un carnet pour faire ma connaissance. J’ai partagé mes idées avec Astra, qui s’est chargé de développer le site.</p>
+            <p>Je préside l’association E-girls. Notre objectif est de donner plus de place aux femmes dans le numérique. Nous organisons des soirées, des ateliers et des conférences pour sensibiliser les plus jeunes et encourager les filles à se lancer dans ce domaine. Je participe aussi aux actions d’Elles Bougent.</p>
+            <p>En 2026, mon équipe et moi avons remporté la première place au hackathon Justice Tech.</p>
+          </div>
+        </div>
+        <NextStop to="contact" />
+      </section>
+
+      <footer id="contact" className="contact" tabIndex={-1} aria-labelledby="contact-title">
+        <div className="shell">
+          <div className="contact-main" data-reveal>
+            <p className="kicker"><Spark />Stage de 4 mois · Avril à juillet 2027</p>
+            <h1 className="section-title" id="contact-title">On en <em>parle ?</em></h1>
+            <div>
+              <a className="cta" href={linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={22} /></a>
+              <a className="cta" href={cv} download>Télécharger mon CV <ArrowDown size={19} /></a>
             </div>
           </div>
-        </section>
 
-        <section className="section section-skills" aria-labelledby="skills-title">
-          <div className="shell section-grid">
-            <div>
-              <p className="section-index">Skills</p>
-            </div>
-            <div>
-              <h2 id="skills-title">A simple toolkit, used with care.</h2>
-              <div className="skills-list">
-                {skillGroups.map((group) => (
-                  <div key={group.label}>
-                    <h3>{group.label}</h3>
-                    <p>{group.value}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="credits">
+            <span>© 2026 Seedjye Malbrouck</span>
+            <a className="profile-link" href={github} target="_blank" rel="noreferrer" aria-label="Mon profil GitHub"><GithubIcon size={18} /></a>
           </div>
-        </section>
-
-        <section className="contact" id="contact">
-          <div className="shell contact-inner">
-            <div>
-              <p className="eyebrow">Get in touch</p>
-              <h2>Let&apos;s talk about a project, an internship or technology.</h2>
-            </div>
-            <div className="contact-links">
-              <a href="https://www.linkedin.com/in/seedjye-malbrouck-99401934a/" target="_blank" rel="noreferrer">
-                <LinkedinIcon /> LinkedIn <ArrowUpRight size={17} />
-              </a>
-              <a href="https://github.com/cassydjye" target="_blank" rel="noreferrer">
-                <GithubIcon /> GitHub <ArrowUpRight size={17} />
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <p>© 2026 Seedjye Malbrouck</p>
-          <p>Designed and built with Next.js.</p>
         </div>
       </footer>
-    </>
+    </Journey>
   );
 }

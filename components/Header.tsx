@@ -1,45 +1,39 @@
 'use client';
 
-import { useState } from 'react';
+import { Spark } from './Icons';
 
-const links = [
-  { href: '#about', label: 'About' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#contact', label: 'Contact' },
-];
+export const stops = [
+  { id: 'top', label: 'Accueil' },
+  { id: 'projects', label: 'Projets' },
+  { id: 'experience', label: 'Parcours' },
+  { id: 'about', label: 'À propos' },
+  { id: 'contact', label: 'Contact' },
+] as const;
 
-export function Header() {
-  const [open, setOpen] = useState(false);
-
+export function Header({ current, complete }: { current: number; complete: boolean }) {
   return (
-    <header className="site-header">
+    <header className={current === 0 ? 'site-header on-home' : 'site-header'}>
       <div className="shell header-inner">
-        <a className="wordmark" href="#top" aria-label="Back to the top">
-          SM<span>.</span>
-        </a>
-
-        <button
-          className="menu-button"
-          type="button"
-          aria-expanded={open}
-          aria-controls="main-navigation"
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span>{open ? 'Close' : 'Menu'}</span>
-        </button>
-
-        <nav
-          id="main-navigation"
-          className={`main-navigation ${open ? 'is-open' : ''}`}
-          aria-label="Main navigation"
-        >
-          {links.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        <span className="monogram" aria-hidden="true">S<i>M</i><Spark size={14} /></span>
+        {complete ? (
+          <nav id="main-navigation" aria-label="Navigation principale">
+            {stops.map(({ id, label }, i) => (
+              <a key={id} href={'#' + id} aria-current={i === current ? 'page' : undefined}>
+                {label}
+              </a>
+            ))}
+          </nav>
+        ) : (
+          <div className="route-progress" role="progressbar" aria-label="Étapes de la visite"
+            aria-valuemin={1} aria-valuemax={stops.length} aria-valuenow={current + 1}
+            aria-valuetext={stops[current].label + ', étape ' + (current + 1) + ' sur ' + stops.length}>
+            <span className="route-title">{stops[current].label}</span>
+            <span className="route-line" aria-hidden="true">
+              {stops.map(({ id }, i) => <i key={id} className={i <= current ? 'passed' : ''} />)}
+            </span>
+            <span className="route-count">0{current + 1} <span>/ 0{stops.length}</span></span>
+          </div>
+        )}
       </div>
     </header>
   );

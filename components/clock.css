@@ -1,0 +1,54 @@
+.timepiece {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Alternating reflections on the raised bezel and its inner bevel. */
+.timepiece::before, .timepiece::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+.timepiece::before {
+  inset: 5%;
+  background: conic-gradient(from 25deg,
+    #894622, #ffd599 11%, #915128 15%, #502611 22%, #c08955 32%,
+    #fff0be 38%, #a5673e 41%, #613016 50%, #bc7545 63%, #623318 69%,
+    #e8aa63 77%, #ffe1a3 81%, #ad6d36 90%, #f9d79c 96%, #894622);
+  box-shadow: 0 3px 4px #18080355, 0 1px 0 #200e08;
+}
+
+.timepiece::after {
+  inset: 11%;
+  background:
+    radial-gradient(circle closest-side, transparent 80%, #8f4e2017 90%, #5d300d54 99%, #5b2b14),
+    radial-gradient(circle at 34% 22%, #fff7dd, #f2dfbd 56%, #e8cba1);
+}
+
+.timepiece svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.timepiece text {
+  font: 24px 'Times New Roman', serif;
+  text-anchor: middle;
+  letter-spacing: -.8px;
+  fill: #371c10;
+}
+
+.timepiece .clock-signature {
+  font: 21px var(--display);
+  letter-spacing: -1.5px;
+  fill: #8b552f;
+}
+
+.clock-hour { transform: rotate(-56deg); }
+.clock-minute { transform: rotate(48deg); }

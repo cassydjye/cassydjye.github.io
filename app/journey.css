@@ -1,0 +1,156 @@
+/* Only the current section can scroll, including after the navigation bar unlocks. */
+.journey {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+}
+.portfolio {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.journey[data-travelling] .portfolio { overflow: hidden; }
+
+/* Avoid a touch fling swallowing the next tap on the cabin. Leave very short screens pannable. */
+.portfolio[data-current="top"] { overscroll-behavior: none; }
+@media (min-height: 560px), (min-aspect-ratio: 5/4) and (min-height: 320px) {
+  .portfolio[data-current="top"] { touch-action: pinch-zoom; }
+}
+.portfolio > section { min-height: 100%; }
+.portfolio:not([data-current="top"]) > #top,
+.portfolio:not([data-current="projects"]) > #projects,
+.portfolio:not([data-current="experience"]) > #experience,
+.portfolio:not([data-current="about"]) > #about,
+.portfolio:not([data-current="contact"]) > #contact {
+  display: none;
+}
+
+/* The fixed cabin doors remain over Projects until they slide apart. */
+.portfolio > #top:has(.cableway[data-riding="opening"]) { display: contents; }
+.hero:has(.cableway[data-riding="opening"]) > :not(.cableway) { display: none; }
+
+.route-progress, .route-line {
+  display: flex;
+  align-items: center;
+}
+.route-progress {
+  margin-left: auto;
+  gap: 20px;
+  font-size: .9rem;
+  font-weight: 550;
+}
+.route-line i {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: .55;
+}
+.route-line i.passed { background: currentColor; opacity: 1; }
+.route-line i + i { margin-left: var(--interval); }
+.route-line { --interval: clamp(24px, 3.2vw, 64px); }
+.route-line i + i::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  width: var(--interval);
+  height: 1px;
+  background: currentColor;
+}
+.route-count { font-size: .81rem; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
+.route-count span { color: #6a4b35; }
+.on-home .route-title { display: none; }
+
+.portfolio section:not(.hero) .section-inner { padding-bottom: clamp(48px, 5vw, 95px); }
+.next-stop { padding: 0 3.75% clamp(40px, 4vw, 88px); }
+.next-stop::before {
+  content: '';
+  display: block;
+  background: currentColor;
+  opacity: .25;
+  height: 1px;
+  margin-bottom: clamp(28px, 3vw, 50px);
+}
+.experience .next-stop::before { display: none; }
+.next-stop a {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 2.8vw, 58px);
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.next-stop .next-art {
+  width: clamp(108px, 10vw, 175px);
+  aspect-ratio: 1;
+  transition: transform .65s var(--ease);
+}
+.next-stop a:is(:hover, :focus-visible) .next-art { transform: scale(1.09) rotate(6deg); }
+.next-title .kicker { font-size: clamp(.65rem, .73vw, .83rem); letter-spacing: .15em; color: var(--accent-dark); }
+.projects .next-title .kicker { color: #edc59d; }
+.next-title > span:last-child {
+  display: block;
+  margin-top: 8px;
+  font: clamp(44px, 4.8vw, 94px)/1 var(--display);
+  letter-spacing: -.035em;
+}
+.next-title::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: 6px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .6s var(--ease);
+}
+.next-stop a:is(:hover, :focus-visible) .next-title::after { transform: scaleX(1); }
+
+.journey[data-travelling] { pointer-events: none; }
+.cableway[data-riding], .scene-layer { touch-action: none; }
+.scene-layer {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 50;
+  overflow: hidden;
+  background: rgba(32,16,8,.78);
+  backdrop-filter: blur(8px);
+}
+.scene-layer .next-art {
+  width: min(72vw, 46vh, 360px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.contact .shell {
+  min-height: calc(100dvh - 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.contact .contact-main { flex-grow: 1; }
+@media (max-width: 1050px) {
+  .next-stop { padding-inline: 1.5%; }
+}
+@media (max-width: 760px) {
+  .route-progress { font-size: .8rem; gap: 13px; }
+  .route-line { --interval: 15px; }
+  .route-count { font-size: .72rem; }
+  .next-stop { padding: 0 0 36px; }
+  .next-stop a { gap: clamp(12px, 4vw, 20px); }
+  .next-stop .next-art { width: clamp(80px, 23vw, 120px); }
+  .next-title > span:last-child { font-size: clamp(32px, 8.6vw, 45px); margin-top: 5px; }
+  .next-title .kicker { font-size: .58rem; letter-spacing: .11em; }
+  .contact .contact-main { padding: clamp(50px, 11svh, 110px) 0; }
+}
+@media (max-width: 370px) {
+  .route-line { --interval: 9px; }
+  .route-progress { gap: 9px; }
+  .next-title .kicker { letter-spacing: .06em; font-size: .55rem; }
+}

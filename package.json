@@ -12,7 +12,8 @@
     "preview:static": "python3 -m http.server 3000 --directory out"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "next": "~15.5.29",
     "react": "^19.2.7",
     "react-dom": "^19.2.7"

@@ -1,0 +1,82 @@
+.mail {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  container-type: inline-size;
+}
+.mail-case {
+  position: relative;
+  width: 90%;
+  height: 61%;
+  transform: rotate(-8deg);
+  perspective: 190cqw;
+}
+.mail-pocket, .mail-flap, .postcard, .mail-front, .mail-front::after {
+  border-radius: 2cqw;
+  position: absolute;
+  inset: 0;
+}
+.mail-pocket {
+  background: linear-gradient(#90603c, #e5ba7b);
+  box-shadow: .6cqw 3cqw 6cqw #4b260c52;
+}
+.mail-flap {
+  transform-origin: top;
+  clip-path: polygon(0 0, 100% 0, 100% 4%, 53% 59%, 50% 60%, 47% 59%, 0 4%);
+  background: linear-gradient(#fff0cc, #deaf71 59%, #946338 60%);
+  z-index: 4;
+}
+.mail-front {
+  z-index: 3;
+  background: linear-gradient(90deg, #f8d7a4, #ce904d 48%, #dfa863 55%, #efc588);
+  clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
+}
+.mail-front::after {
+  content: '';
+  background: linear-gradient(165deg, #e9b97e, #fff1d2);
+  clip-path: polygon(0 96%, 50% 39%, 100% 96%, 100% 100%, 0 100%);
+}
+.mail-seal {
+  position: absolute;
+  z-index: 5;
+  top: 37%;
+  left: 38%;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 48% 52% 56% 44%;
+  background: radial-gradient(ellipse at 60% 70%, #b35127, #71230e 60%, #b55931);
+  color: #ffcd7a;
+  box-shadow: inset 0 1.3cqw 1cqw #f9b7728c, inset 0 -1cqw 1cqw #540e0a, 0 1cqw 2cqw #4c24167a;
+  display: grid;
+  place-items: center;
+}
+.mail-seal::before {
+  content: '';
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: .4cqw solid #db7947;
+  box-shadow: inset 0 .6cqw .85cqw #410f07;
+}
+.mail-seal svg { width: 55%; height: auto; }
+.postcard {
+  z-index: 2;
+  inset: 5%;
+  padding: 3cqw;
+  background: #fff2d6;
+  box-shadow: 0 0 2cqw #713c24;
+}
+.postcard-picture {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1cqw;
+  color: var(--paper);
+  background: linear-gradient(#3c20117a, #2d1709a3), url('/images/mafate.webp') center / cover;
+  font: italic 11cqw/1 var(--display);
+}
+.postcard-picture svg { width: 6cqw; height: auto; }
