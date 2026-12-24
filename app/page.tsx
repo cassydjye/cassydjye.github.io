@@ -83,7 +83,7 @@ export default function Home() {
           <div>
             <h1 className="section-title" id="about-title">À <em>propos</em></h1>
             <p>Étudiante en troisième année à Epitech La Réunion, j’aime imaginer et concevoir des sites web. Pour ce portfolio, je voulais qu’on prenne le téléphérique pour découvrir mes projets et qu’on ouvre un carnet pour faire ma connaissance. J’ai partagé mes idées avec Astra, qui s’est chargé de développer le site.</p>
-            <p>Je préside l’association E-girls. Notre objectif est de donner plus de place aux femmes dans le numérique. Nous organisons des soirées, des ateliers et des conférences pour sensibiliser les plus jeunes et encourager les filles à se lancer dans ce domaine. Je participe aussi aux actions d’Elles Bougent.</p>
+            <p>Je préside l’association E-girls. Notre objectif est de briser les stéréotypes et de permettre à chaque femme et chaque fille de réaliser ses ambitions, quel que soit le domaine choisi. Nous organisons des soirées, des ateliers et des conférences pour sensibiliser les plus jeunes et encourager les filles à se lancer dans ce domaine. Je participe aussi aux actions d’Elles Bougent.</p>
             <p>En 2026, mon équipe et moi avons remporté la première place au hackathon Justice Tech.</p>
           </div>
         </div>
