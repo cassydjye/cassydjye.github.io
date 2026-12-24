@@ -76,19 +76,46 @@
 @keyframes centre-menu { from { translate: var(--shift, 0) 0; } }
 @keyframes discover { from { opacity: 0; translate: 0 5px; } }
 
+.menu-toggle { display: none; }
 @media (max-width: 760px) {
-  .site-header nav {
-    gap: clamp(5px, 2vw, 15px);
-    font-size: clamp(.74rem, 3.35vw, .9rem);
+  .site-header nav { gap: clamp(14px, 4vw, 26px); font-size: 14px; }
+  .header-inner { width: 90%; }
+  .header-inner .monogram { font-size: 32px; }
+  .header-inner .monogram svg { right: -12px; width: 11px; }
+}
+@media (max-width: 570px) {
+  [data-count="5"] .monogram { display: none; }
+}
+@media (max-width: 470px) {
+  [data-count="4"] .monogram { display: none; }
+}
+@media (max-width: 390px) {
+  [data-count="3"] .monogram { display: none; }
+  [data-count="5"] .monogram { display: inline-flex; }
+  [data-count="5"] .menu-toggle {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    width: 44px;
+    height: 44px;
+    color: inherit;
+    border: none;
+    background: transparent;
   }
-}
-@media (max-width: 520px) {
-  .header-inner { width: 96%; }
-  .header-inner .monogram { font-size: clamp(24px, 7vw, 34px); }
-  .header-inner .monogram svg { right: -9px; width: 9px; }
-}
-@media (max-width: 370px) {
-  .site-header nav { font-size: .68rem; gap: 2px; }
+  [data-count="5"] .menu-toggle[aria-expanded=false] + nav { display: none; }
+  [data-count="5"] nav {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    flex-direction: column;
+    padding: 14px;
+    gap: 4px;
+    background: var(--paper);
+    border-radius: 20px;
+    box-shadow: 0 12px 32px #321e1433;
+    font-size: 16px;
+  }
+  [data-count="5"] nav a { width: 100%; }
 }
 
 /* A single cable car lives in the landscape and travels with the visitor. */
@@ -340,10 +367,29 @@
   margin-bottom: clamp(34px, 5.2svh, 68px);
 }
 .projects .section-inner { padding-top: clamp(46px, 7svh, 105px); }
-.project-filters { display: flex; padding: 4px; border: 1px solid #f5ecdd45; border-radius: 32px; }
-.project-filters button { padding: 11px 20px; font-size: .88rem; font-weight: 500; border-radius: 28px; transition: background .4s, color .4s; }
-.project-filters button[aria-pressed=true] { color: #28170f; background: var(--paper); }
-.project-filters sup { margin-left: .35em; font-size: .7em; }
+.explore { border: 1px solid var(--paper); background: transparent; }
+.explore:hover { background: var(--paper); color: var(--ink); }
+.explore:hover svg { transform: translate(3px, -3px); }
+.extra-row {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows .48s var(--ease), opacity .35s;
+}
+.extra-row > div { overflow: hidden; }
+[data-all=true] .extra-row { grid-template-rows: 1fr; opacity: 1; }
+.portfolio .more-projects {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  margin: 18px auto 0;
+  font-size: .94rem;
+  color: #edc59d;
+}
+.more-projects:hover { color: var(--paper); }
+.more-projects svg { transition: transform .35s var(--ease); }
+.more-projects[aria-expanded=true] svg { transform: rotate(180deg); }
 .project-layout {
   display: grid;
   grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
@@ -534,7 +580,6 @@
   .section-inner { padding: 65px 0; }
   .portfolio .section-title { font-size: clamp(57px, 15vw, 86px); }
   .project-heading { flex-wrap: wrap; gap: 22px; margin-bottom: 32px; }
-  .project-filters button { padding: 8px 17px; font-size: .82rem; }
   .project-layout, .timeline article { display: block; }
   .project-stage { display: none; }
   .project-list { --indent: 31px; }

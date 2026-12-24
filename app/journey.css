@@ -42,7 +42,7 @@
   height: 1px;
   margin-bottom: clamp(28px, 3vw, 50px);
 }
-.experience .next-stop::before { display: none; }
+:is(.projects, .experience) .next-stop::before { display: none; }
 .next-stop a {
   display: flex;
   align-items: center;

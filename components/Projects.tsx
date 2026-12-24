@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { projects, selection } from '@/lib/projects/starter';
-import { ArrowUpRight } from './Icons';
+import { ArrowDown, ArrowUpRight } from './Icons';
 import { ProjectVisual } from './ProjectVisual';
 import { NextStop } from './Transitions';
 
@@ -14,17 +14,14 @@ export function Projects() {
   const [expanded, setExpanded] = useState(true);
   const list = useRef<HTMLDivElement>(null);
 
-  const visible = all ? projects : selection;
-  const index = Math.min(selected, visible.length - 1);
-
   function choose(i: number) {
-    const opening = index !== i || !expanded;
+    const opening = selected !== i || !expanded;
     setSelected(i);
     setExpanded(opening);
     if (!opening) return;
 
     // Desktop waits for the accordion transition before measuring the selected row.
-    const row = list.current?.children[i];
+    const row = list.current?.querySelectorAll('article')[i];
     if (row && window.matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches) {
       requestAnimationFrame(() => row.scrollIntoView({ block: 'nearest' }));
     }
@@ -35,72 +32,77 @@ export function Projects() {
       <div className="shell section-inner">
         <div className="project-heading" data-reveal>
           <h1 className="section-title" id="projects-title">Mes <em>projets</em></h1>
-          {projects.length > selection.length && (
-            <div className="project-filters" role="group" aria-label="Projets à afficher">
-              {[false, true].map(showAll => (
-                <button key={String(showAll)} type="button" aria-pressed={all === showAll} onClick={() => {
-                  setAll(showAll);
-                  if (!showAll && index >= selection.length) setSelected(0);
-                  setExpanded(true);
-                }}>
-                  {showAll ? 'Tous' : 'Sélection'} <sup>{number(showAll ? projects.length : selection.length)}</sup>
-                </button>
-              ))}
-            </div>
-          )}
+          <a className="cta explore" href="/projets/">Explorer les projets <ArrowUpRight /></a>
         </div>
 
         <div className="project-layout" data-reveal>
           <div className="project-stage">
             <div className="project-pictures">
-              {visible.map((project, i) => (
-                <div key={project.slug} aria-hidden={i !== index} className={index === i ? 'showing' : ''}>
+              {projects.map((project, i) => (
+                <div key={project.slug} aria-hidden={i !== selected} className={selected === i ? 'showing' : ''}>
                   <ProjectVisual project={project} />
                 </div>
               ))}
             </div>
           </div>
-          <div className="project-list" ref={list}>
-            {visible.map((project, i) => {
-              const open = expanded && index === i;
-              const panel = 'project-' + project.slug;
-              return (
-                <article key={project.slug} className={open ? 'expanded' : ''}>
-                  <h2>
-                    <button type="button" aria-expanded={open} aria-controls={panel} onClick={() => choose(i)}>
-                      <span className="index">{number(i + 1)}</span>
-                      {project.title}
-                      <span className="plus" aria-hidden="true" />
-                    </button>
-                  </h2>
-                  <div
-                    className="project-panel"
-                    id={panel}
-                    inert={!open}
-                    onTransitionEnd={event => {
-                      if (open && event.propertyName === 'grid-template-rows') {
-                        event.currentTarget.parentElement?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-                      }
-                    }}
-                  >
+          <div>
+            <div className="project-list" data-all={all} ref={list}>
+              {projects.map((project, i) => {
+                const open = expanded && selected === i;
+                const panel = 'project-' + project.slug;
+                return (
+                  <div key={project.slug} className={i < selection.length ? undefined : 'extra-row'} inert={!all && i >= selection.length}>
                     <div>
-                      <div className="project-details">
-                        <div className="inline-cover"><ProjectVisual project={project} /></div>
-                        <p>{project.description}</p>
-                        {project.technologies.length > 0 && (
-                          <ul>{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>
-                        )}
-                        {project.demoUrl && (
-                          <div className="project-links">
-                            <a href={project.demoUrl} target="_blank" rel="noreferrer">Voir le projet <ArrowUpRight /></a>
+                      <article className={open ? 'expanded' : ''}>
+                        <h2>
+                          <button type="button" aria-expanded={open} aria-controls={panel} onClick={() => choose(i)}>
+                            <span className="index">{number(i + 1)}</span>
+                            {project.title}
+                            <span className="plus" aria-hidden="true" />
+                          </button>
+                        </h2>
+                        <div
+                          className="project-panel"
+                          id={panel}
+                          inert={!open}
+                          onTransitionEnd={event => {
+                            if (open && event.propertyName === 'grid-template-rows') {
+                              event.currentTarget.parentElement?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                            }
+                          }}
+                        >
+                          <div>
+                            <div className="project-details">
+                              <div className="inline-cover"><ProjectVisual project={project} /></div>
+                              <p>{project.description}</p>
+                              {project.technologies.length > 0 && (
+                                <ul>{project.technologies.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                              )}
+                              {project.demoUrl && (
+                                <div className="project-links">
+                                  <a href={project.demoUrl} target="_blank" rel="noreferrer">Voir le projet <ArrowUpRight /></a>
+                                </div>
+                              )}
+                            </div>
                           </div>
-                        )}
-                      </div>
+                        </div>
+                      </article>
                     </div>
                   </div>
-                </article>
-              );
-            })}
+                );
+              })}
+            </div>
+            {projects.length > selection.length && (
+              <button type="button" className="more-projects" aria-expanded={all} onClick={() => {
+                if (all && selected >= selection.length) {
+                  setSelected(0);
+                  setExpanded(false);
+                }
+                setAll(!all);
+              }}>
+                Voir {all ? 'moins' : 'plus'} <ArrowDown size={17} />
+              </button>
+            )}
           </div>
         </div>
       </div>

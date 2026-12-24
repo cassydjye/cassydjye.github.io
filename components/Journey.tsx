@@ -38,8 +38,13 @@ export function Journey({ children }: { children: ReactNode }) {
       saved = Math.max(0, position(localStorage.getItem(storageKey)));
     } catch { /* The visit still works without browser storage. */ }
 
-    setReached(saved);
     const requested = position(location.hash.slice(1));
+    // The standalone preview can also be opened directly on a first visit.
+    if (requested === position('projects') && saved < requested) {
+      saved = requested;
+      try { localStorage.setItem(storageKey, 'projects'); } catch { /* Storage disabled. */ }
+    }
+    setReached(saved);
     const resume = saved === last ? 0 : saved;
     setCurrent(resolveLocation(requested < 0 ? resume : requested, saved));
 

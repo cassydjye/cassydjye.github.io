@@ -6,7 +6,7 @@ export type PortfolioProject = {
   demoUrl?: `https://${string}`;
 };
 
-// Ordre d’affichage du filtre « Sélection ». Image dans public/images/<slug>.webp.
+// Ordre d’affichage de la sélection. Image dans public/images/<slug>.webp.
 export const selection: PortfolioProject[] = [
   {
     slug: 'astreintes',
@@ -46,7 +46,7 @@ export const selection: PortfolioProject[] = [
   },
 ];
 
-// Projets supplémentaires du filtre « Tous ».
+// Projets supplémentaires.
 const archive: PortfolioProject[] = [
   {
     slug: 'agents-directory',

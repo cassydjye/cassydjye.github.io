@@ -18,6 +18,12 @@ const experiences = [
     description: 'J’ai choisi les spécialités « Mathématiques » et « Numérique et sciences informatiques » (NSI).',
   },
   {
+    title: 'Epitech La Réunion',
+    role: 'Programme Grande École · Informatique',
+    cadence: 'Depuis septembre 2024',
+    description: 'J’ai intégré Epitech, une école d’informatique qui privilégie l’apprentissage par projets, l’autonomie et le travail en équipe.',
+  },
+  {
     title: 'Ambassadrice Epitech',
     role: 'Programme TekTek · La Réunion',
     cadence: 'Depuis oct. 2024',
@@ -28,6 +34,12 @@ const experiences = [
     role: 'Stage en développement informatique à la Direction des systèmes d’information (DSI)',
     cadence: 'Juil. – déc. 2025',
     description: 'J’ai repensé le portail interne de la mairie et développé une application mobile pour les agents et les administrateurs. J’ai aussi créé un annuaire qui tient compte de la hiérarchie des services et des droits d’accès.',
+  },
+  {
+    title: 'Fondatrice et présidente d’E-girls',
+    role: 'Association · La Réunion',
+    cadence: 'Depuis juillet 2026',
+    description: 'J’ai fondé E-girls pour encourager les jeunes filles à découvrir les métiers du numérique à travers des ateliers, des conférences et des événements.',
   },
   {
     title: 'Mairie de Saint-André',
