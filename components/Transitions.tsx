@@ -9,6 +9,10 @@ const scenes = {
   contact: { Artwork: Letter, cue: 'Décacheter la lettre', label: 'Me contacter' },
 };
 
+function CueArrow() {
+  return <span className="cue-arrow" aria-hidden="true"><span>?</span></span>;
+}
+
 export function NextStop({ to }: { to: keyof typeof scenes }) {
   const { Artwork, cue, label } = scenes[to];
   return (
@@ -17,7 +21,7 @@ export function NextStop({ to }: { to: keyof typeof scenes }) {
         <div className="next-art" aria-hidden="true"><Artwork /></div>
         <div className="next-title">
           <span className="kicker">{cue}</span>
-          <span>{label}</span>
+          <span>{label} <CueArrow /></span>
         </div>
       </a>
     </div>
@@ -31,7 +35,7 @@ export function Cableway() {
         <span className="wire" aria-hidden="true" />
         <a className="gondola" href="#projects" data-scene="projects" aria-label="Voir mes projets en téléphérique">
           <Cabin />
-          <span className="boarding">Voir mes projets</span>
+          <span className="boarding"><span>Voir mes projets</span><CueArrow /></span>
         </a>
       </div>
     </div>
@@ -99,7 +103,7 @@ export async function playTransition(id: string, link: HTMLAnchorElement, arrive
 
   // The object moves out of the document flow while its section scrolls away.
   const layer = document.createElement('div');
-  layer.className = 'scene-layer';
+  layer.className = id === 'about' ? 'scene-layer notebook' : 'scene-layer';
   layer.setAttribute('aria-hidden', 'true');
   const art = source.cloneNode(true) as HTMLElement;
   layer.append(art);
@@ -116,18 +120,13 @@ export async function playTransition(id: string, link: HTMLAnchorElement, arrive
   };
   async function cover(element: Element) {
     const bounds = element.getBoundingClientRect();
-    const clock = id === 'experience';
-    const scale = clock
-      ? Math.hypot(innerWidth, innerHeight) / (bounds.width * .59)
-      : 1.14 * Math.max(innerWidth / bounds.width, innerHeight / bounds.height);
+    const scale = Math.hypot(innerWidth, innerHeight) / (bounds.width * .59);
     await art.animate([
       { transform: 'none' },
       { transform: centerOn(bounds, scale) },
-    ], { duration: clock ? 470 : 550, easing: 'cubic-bezier(.68,.02,.35,1)', fill: 'forwards' }).finished;
+    ], { duration: 470, easing: 'cubic-bezier(.68,.02,.35,1)', fill: 'forwards' }).finished;
     arrive();
-    const exit = clock
-      ? [{ opacity: 1 }, { opacity: 0 }]
-      : [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 100% 0 0)' }];
+    const exit = [{ opacity: 1 }, { opacity: 0 }];
     await layer.animate(exit, { duration: 410, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished;
   }
 
@@ -135,6 +134,7 @@ export async function playTransition(id: string, link: HTMLAnchorElement, arrive
     const scale = Math.min(origin.width, origin.height) / center.width;
     const dx = origin.left + origin.width / 2 - innerWidth / 2;
     const dy = origin.top + origin.height / 2 - innerHeight / 2;
+    if (id === 'about') return await playJournal(layer, art, dx, dy, scale, arrive);
     layer.animate([{ background: 'transparent' }, { background: 'rgba(32,16,8,.78)' }], 360);
     await art.animate([
       { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')', opacity: 1 },
@@ -142,7 +142,6 @@ export async function playTransition(id: string, link: HTMLAnchorElement, arrive
     ], { duration: 380, easing: 'cubic-bezier(.23,.82,.22,1)' }).finished;
 
     if (id === 'experience') await playClock(art, cover);
-    if (id === 'about') await playJournal(art, cover);
     if (id === 'contact') await playLetter(art, arrive);
   } finally {
     signal.removeEventListener('abort', cancel);

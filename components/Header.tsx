@@ -10,12 +10,12 @@ export const stops = [
   { id: 'contact', label: 'Contact' },
 ] as const;
 
-export function Header({ current, complete }: { current: number; complete: boolean }) {
+export function Header({ current, reached }: { current: number; reached: number }) {
   return (
     <header className={current === 0 ? 'site-header on-home' : 'site-header'}>
       <div className="shell header-inner">
         <span className="monogram" aria-hidden="true">S<i>M</i><Spark size={14} /></span>
-        {complete ? (
+        {reached === stops.length - 1 ? (
           <nav id="main-navigation" aria-label="Navigation principale">
             {stops.map(({ id, label }, i) => (
               <a key={id} href={'#' + id} aria-current={i === current ? 'page' : undefined}>
@@ -24,13 +24,19 @@ export function Header({ current, complete }: { current: number; complete: boole
             ))}
           </nav>
         ) : (
-          <div className="route-progress" role="progressbar" aria-label="Étapes de la visite"
-            aria-valuemin={1} aria-valuemax={stops.length} aria-valuenow={current + 1}
-            aria-valuetext={stops[current].label + ', étape ' + (current + 1) + ' sur ' + stops.length}>
+          <div className="route-progress">
+            {current > 0 && (
+              <a className="route-back" href={'#' + stops[current - 1].id}>
+                ? {stops[current - 1].label}
+              </a>
+            )}
             <span className="route-title">{stops[current].label}</span>
-            <span className="route-line" aria-hidden="true">
-              {stops.map(({ id }, i) => <i key={id} className={i <= current ? 'passed' : ''} />)}
-            </span>
+            <div className="route-line" role="navigation" aria-label="?tapes de la visite">
+              {stops.map(({ id, label }, i) => i <= reached ? (
+                <a key={id} href={'#' + id} title={label} aria-label={label}
+                  aria-current={i === current ? 'page' : undefined} />
+              ) : <span key={id} aria-label="? d?couvrir" role="img" />)}
+            </div>
             <span className="route-count">0{current + 1} <span>/ 0{stops.length}</span></span>
           </div>
         )}

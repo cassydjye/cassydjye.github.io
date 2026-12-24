@@ -64,11 +64,11 @@ export default function Home() {
 
       <section id="about" className="about" tabIndex={-1} aria-labelledby="about-title">
         <div className="shell section-inner">
-          <div className="about-visual" data-reveal>
-            <img src="/images/fougeres.webp" width="504" height="504" alt="" loading="lazy" />
+          <div className="about-visual">
+            <img src="/images/portrait.webp" width="1024" height="1536" alt="Seedjye Malbrouck souriante devant une paroi volcanique" loading="lazy" />
             <Spark size={90} />
           </div>
-          <div data-reveal>
+          <div>
             <h1 className="section-title" id="about-title">À <em>propos</em></h1>
             <p>Étudiante en troisième année à Epitech La Réunion, j’aime imaginer et concevoir des sites web. Pour ce portfolio, je voulais qu’on prenne le téléphérique pour découvrir mes projets et qu’on ouvre un carnet pour faire ma connaissance. J’ai partagé mes idées avec Astra, qui s’est chargé de développer le site.</p>
             <p>Je préside l’association E-girls. Notre objectif est de donner plus de place aux femmes dans le numérique. Nous organisons des soirées, des ateliers et des conférences pour sensibiliser les plus jeunes et encourager les filles à se lancer dans ce domaine. Je participe aussi aux actions d’Elles Bougent.</p>

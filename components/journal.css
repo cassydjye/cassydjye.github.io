@@ -123,12 +123,3 @@
   color: #733714;
   stroke-width: 1.8;
 }
-.journal-end::before {
-  content: '';
-  position: absolute;
-  inset: 13% 13% 13% 16%;
-  border-radius: 50% 50% 3% 3% / 40% 40% 2% 2%;
-  background: #9c6032 url('/images/fougeres.webp') center / cover;
-  outline: .36cqw solid #9a5d2f;
-  outline-offset: 1.1cqw;
-}

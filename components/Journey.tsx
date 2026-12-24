@@ -9,9 +9,9 @@ const storageKey = 'seedjye:portfolio:visited';
 const last = stops.length - 1;
 const position = (id: string | null) => stops.findIndex(stop => stop.id === id);
 
-function focusSection(index: number) {
+function focusSection(index: number, scroll = 0) {
   const section = document.getElementById(stops[index].id)!;
-  section.parentElement!.scrollTop = 0;
+  section.parentElement!.scrollTop = scroll;
   section.focus({ preventScroll: true });
 }
 
@@ -27,6 +27,8 @@ function resolveLocation(requested: number, reached: number) {
 export function Journey({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState(0);
   const [reached, setReached] = useState(0);
+  const offsets = useRef<number[]>([]);
+  const previous = useRef(0);
   const journey = useRef<HTMLDivElement>(null);
   const currentTrip = useRef<AbortController | null>(null);
 
@@ -45,7 +47,24 @@ export function Journey({ children }: { children: ReactNode }) {
   }, []);
 
   useLayoutEffect(() => {
-    focusSection(current);
+    const section = document.getElementById(stops[current].id)!;
+    const scroller = section.parentElement!;
+    focusSection(current, offsets.current[current]);
+    if (stops[current].id === 'experience') {
+      document.querySelector<HTMLImageElement>('.about-visual img')!.loading = 'eager';
+    }
+    const direction = Math.sign(current - previous.current);
+    previous.current = current;
+    const motion = direction && !journey.current?.dataset.travelling &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? section.animate?.([{ translate: direction * 24 + 'px', opacity: .65 }, { translate: '0px', opacity: 1 }],
+          { duration: 260, easing: 'ease-out' }) : undefined;
+    const remember = () => { offsets.current[current] = scroller.scrollTop; };
+    scroller.addEventListener('scroll', remember);
+    return () => {
+      scroller.removeEventListener('scroll', remember);
+      motion?.cancel();
+    };
   }, [current]);
 
   useEffect(() => {
@@ -99,13 +118,13 @@ export function Journey({ children }: { children: ReactNode }) {
       focusSection(current);
       return;
     }
-    const scene = link.hasAttribute('data-scene');
+    const scene = destination > reached && link.dataset.scene === stops[destination].id;
     if (destination > reached && !scene) return;
 
     const trip = new AbortController();
     currentTrip.current = trip;
     const root = journey.current!;
-    root.dataset.travelling = stops[destination].id;
+    if (scene) root.dataset.travelling = stops[destination].id;
     let arrived = false;
     function arrive() {
       if (arrived || trip.signal.aborted) return;
@@ -141,7 +160,7 @@ export function Journey({ children }: { children: ReactNode }) {
 
   return (
     <div className="journey" ref={journey} onClick={navigate}>
-      <Header current={current} complete={reached === last} />
+      <Header current={current} reached={reached} />
       <main className="portfolio" data-current={stops[current].id}>
         {children}
       </main>

@@ -42,26 +42,37 @@
   font-size: .9rem;
   font-weight: 550;
 }
-.route-line i {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  opacity: .55;
+.route-line > *, .route-back, .site-header nav a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
 }
-.route-line i.passed { background: currentColor; opacity: 1; }
-.route-line i + i { margin-left: var(--interval); }
-.route-line { --interval: clamp(24px, 3.2vw, 64px); }
-.route-line i + i::before {
+.route-line > * { width: clamp(44px, 4vw, 72px); position: relative; }
+.route-line > *::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.route-line > * + *::after {
   content: '';
   position: absolute;
-  top: 2px;
-  right: 6px;
-  width: var(--interval);
+  right: calc(50% + 5px);
+  width: calc(100% - 10px);
   height: 1px;
   background: currentColor;
+  opacity: .4;
 }
+.route-line span { opacity: .55; }
+.route-line a::before { background: currentColor; }
+.route-line a:is(:hover, [aria-current])::before {
+  color: var(--accent);
+  outline: 1px solid;
+  outline-offset: 3px;
+}
+.site-header .route-back { white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
 .route-count { font-size: .81rem; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
 .route-count span { color: #6a4b35; }
 .on-home .route-title { display: none; }
@@ -88,9 +99,9 @@
 .next-stop .next-art {
   width: clamp(108px, 10vw, 175px);
   aspect-ratio: 1;
-  transition: transform .65s var(--ease);
+  transition: transform .3s var(--ease), filter .3s;
 }
-.next-stop a:is(:hover, :focus-visible) .next-art { transform: scale(1.09) rotate(6deg); }
+.next-stop a:is(:hover, :focus-visible) .next-art { transform: translateY(-4px); filter: drop-shadow(0 6px 6px #37170430); }
 .next-title .kicker { font-size: clamp(.65rem, .73vw, .83rem); letter-spacing: .15em; color: var(--accent-dark); }
 .projects .next-title .kicker { color: #edc59d; }
 .next-title > span:last-child {
@@ -107,7 +118,7 @@
   background: currentColor;
   transform-origin: left;
   transform: scaleX(0);
-  transition: transform .6s var(--ease);
+  transition: transform .3s var(--ease);
 }
 .next-stop a:is(:hover, :focus-visible) .next-title::after { transform: scaleX(1); }
 
@@ -140,7 +151,6 @@
 }
 @media (max-width: 760px) {
   .route-progress { font-size: .8rem; gap: 13px; }
-  .route-line { --interval: 15px; }
   .route-count { font-size: .72rem; }
   .next-stop { padding: 0 0 36px; }
   .next-stop a { gap: clamp(12px, 4vw, 20px); }
@@ -150,7 +160,82 @@
   .contact .contact-main { padding: clamp(50px, 11svh, 110px) 0; }
 }
 @media (max-width: 370px) {
-  .route-line { --interval: 9px; }
   .route-progress { gap: 9px; }
   .next-title .kicker { letter-spacing: .06em; font-size: .55rem; }
 }
+
+@media (max-width: 640px) {
+  .header-inner:has(.route-progress) { width: calc(100% - 24px); }
+  .header-inner:has(.route-back) .monogram, .route-title, .route-count { display: none; }
+  .route-progress:has(.route-back) { width: 100%; justify-content: space-between; gap: 0; }
+}
+@media (max-width: 330px) {
+  .header-inner:has(.route-progress) { width: calc(100% - 12px); }
+  .route-back { font-size: .73rem; }
+}
+
+[data-scene] { cursor: pointer; }
+.cue-arrow {
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  width: 1.65em;
+  height: 1.65em;
+  font: clamp(15px, 1.4vw, 24px)/1 Arial, sans-serif;
+  letter-spacing: 0;
+  border: 1px solid;
+  border-radius: 50%;
+  transition: transform .28s;
+}
+.boarding .cue-arrow { font-size: 15px; }
+.cue-arrow span { animation: nudge 5s ease-in-out infinite; }
+@keyframes nudge { 0%, 86%, 100% { transform: none; } 93% { transform: translateX(2px); } }
+[data-scene]:is(:hover, :focus-visible) .cue-arrow { transform: translateX(4px); }
+.gondola::after { content: ''; position: absolute; inset: 100% 0 auto; height: 15px; }
+.boarding > span:first-child {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size .28s;
+}
+.gondola:is(:hover, :focus-visible) .boarding > span:first-child { background-size: 100% 1px; }
+.cableway:not([data-riding]) .cabin { transition: transform .3s, filter .3s; }
+.cableway:not([data-riding]) .gondola:is(:hover, :focus-visible) .cabin {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 5px 5px #37170440);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .next-stop .clock-minute { animation: minute-tick 6s steps(1) infinite; }
+  @keyframes minute-tick { 50% { transform: rotate(54deg); } }
+}
+.next-stop .journal-cover { transition: transform .3s; }
+.next-stop a:is(:hover, :focus-visible) .journal-cover { transform: rotateY(-16deg); }
+.next-stop .journal, .next-stop .mail { animation: drift 6s ease-in-out infinite alternate; }
+@keyframes drift { to { translate: 0 -3px; rotate: 2deg; } }
+.about-visual img { height: auto; object-position: 50% 86%; }
+.scene-layer.notebook { background: var(--paper); backdrop-filter: none; }
+.paper-edge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 87%, #af85584a 96%, #fff8e9);
+  transform-origin: top right;
+  transform: skewX(atan2(-8vw, 100dvh));
+}
+.notebook .journal-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(35deg, #86582609, transparent 2px);
+}
+.notebook .journal-leaf .journal-page { animation: curl .39s ease-in-out both; }
+.notebook .journal-leaf:nth-last-child(2) .journal-page { animation-delay: .286s; }
+.notebook .journal-leaf:nth-last-child(3) .journal-page { animation-delay: .462s; }
+.notebook .journal-leaf:nth-last-child(4) .journal-page { animation-delay: .638s; }
+@keyframes curl { 50% { border-radius: 0 18% 18% 0; filter: brightness(.91); } }
+.journey[data-travelling="about"] .about :is(h1, p) { animation: chapter .36s .52s both; }
+.journey[data-travelling="about"] .about p:nth-of-type(1) { animation-delay: .6s; }
+.journey[data-travelling="about"] .about p:nth-of-type(2) { animation-delay: .67s; }
+.journey[data-travelling="about"] .about p:nth-of-type(3) { animation-delay: .74s; }
+.journey[data-travelling="about"] .about-visual img { animation: portrait .53s .56s both; }
+.journey[data-travelling="about"] .about-visual svg { animation: star-in .4s .69s both; }
+@keyframes portrait { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes chapter { from { opacity: 0; transform: translateY(12px); } }
+@keyframes star-in { from { opacity: 0; transform: rotate(-32deg); } }

@@ -34,7 +34,7 @@ export function Journal() {
       <span className="journal-book">
         <span className="journal-ribbon" />
         <span className="journal-edges" />
-        <span className="journal-page journal-end" />
+        <span className="journal-page journal-end"><Sketch /></span>
         {[0, 1, 2].map(index => (
           <span key={index} className="journal-turn journal-leaf">
             <span className="journal-page journal-recto">{index === 1 && <Sketch />}</span>
@@ -50,14 +50,22 @@ export function Journal() {
   );
 }
 
-export async function playJournal(art: HTMLElement, cover: (element: Element) => Promise<void>): Promise<void> {
+export async function playJournal(
+  layer: HTMLElement, art: HTMLElement, x: number, y: number, scale: number, arrive: () => void,
+) {
+  const easing = 'cubic-bezier(.35,0,.2,1)';
+  layer.animate([{ backgroundColor: 'transparent' }, { backgroundColor: '#f5ecdd' }], 400);
+  art.animate([
+    { transform: 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')' },
+    { transform: 'none' },
+  ], { duration: 410, easing });
   const book = art.querySelector('.journal-book')!;
   const turns = Array.from(book.querySelectorAll('.journal-turn')).reverse();
   // As the cover lifts, move the spine to the centre of the square.
   const unfold = book.animate([
     { transform: 'translateX(0) scale(1) rotate(-7deg)' },
     { transform: 'translateX(44%) scale(.88) rotate(0deg)' },
-  ], { duration: 640, easing: 'cubic-bezier(.34,0,.18,1)', fill: 'forwards' });
+  ], { duration: 420, easing: 'cubic-bezier(.34,0,.18,1)', fill: 'forwards' });
 
   const flips = turns.map((sheet, i) => {
     // Switch stacking order edge-on. The last leaf lands on top of the left stack.
@@ -69,8 +77,24 @@ export async function playJournal(art: HTMLElement, cover: (element: Element) =>
       { transform: `rotateY(-90deg) scaleX(${bend})`, zIndex: front, offset: .5 },
       { transform: `rotateY(-90deg) scaleX(${bend})`, zIndex: back, offset: .5 },
       { transform: 'rotateY(-180deg) scaleX(1)', zIndex: back },
-    ], { duration: 500, delay: i * 140, easing: 'cubic-bezier(.38,0,.3,1)', fill: 'both' }).finished;
+    ], { duration: 390, delay: 110 + i * 176, easing: 'cubic-bezier(.38,0,.3,1)', fill: 'both' }).finished;
   });
   await Promise.all([unfold.finished, ...flips]);
-  await cover(book.querySelector('.journal-end')!);
+  arrive();
+  // Fold the cream overlay away while the real section stays at its final size.
+  const timing = { duration: 620, easing, fill: 'forwards' } as const;
+  const edge = document.createElement('div');
+  edge.className = 'paper-edge';
+  layer.append(edge);
+  edge.animate([{ translate: '8% 0' }, { translate: '-100% 0' }], timing);
+  art.animate([{ opacity: 1 }, { opacity: 0, translate: '-5% 0' }], { ...timing, duration: 440 });
+  await layer.animate([
+    { clipPath: 'polygon(0 0,108% 0,100% 100%,0 100%)' },
+    { clipPath: 'polygon(0 0,0 0,-8% 100%,0 100%)' },
+  ], timing).finished;
+  const content = document.querySelector('#about .section-inner')!;
+  const entrance = content.getAnimations({ subtree: true }).filter(animation =>
+    animation instanceof CSSAnimation && ['chapter', 'portrait', 'star-in'].includes(animation.animationName)
+  );
+  await Promise.allSettled(entrance.map(animation => animation.finished));
 }

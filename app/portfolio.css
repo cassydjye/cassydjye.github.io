@@ -138,7 +138,7 @@
   border: 1px solid #fff4;
   backdrop-filter: blur(7px);
   background: #2e1a10a6;
-  transition: background .3s, color .3s, transform .5s var(--ease);
+  transition: background .3s, color .3s, transform .3s var(--ease);
 }
 .gondola:is(:hover, :focus-visible) .boarding {
   color: var(--ink);
