@@ -39,7 +39,7 @@ const experiences = [
     title: 'Fondatrice et présidente d’E-girls',
     role: 'Association · La Réunion',
     cadence: 'Depuis juillet 2026',
-    description: 'J’ai fondé E-girls pour encourager les jeunes filles à découvrir les métiers du numérique à travers des ateliers, des conférences et des événements.',
+    description: 'J’ai fondé E-girls pour encourager les jeunes filles à découvrir des métiers où les femmes sont encore sous-représentées. Pour cela, nous organisons des ateliers, des conférences et des événements.',
   },
   {
     title: 'Mairie de Saint-André',
