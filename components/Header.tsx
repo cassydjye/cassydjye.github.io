@@ -1,5 +1,6 @@
 'use client';
 
+import { useLayoutEffect, useRef } from 'react';
 import { Spark } from './Icons';
 
 export const stops = [
@@ -11,35 +12,32 @@ export const stops = [
 ] as const;
 
 export function Header({ current, reached }: { current: number; reached: number }) {
+  const visibleStops = stops.slice(0, reached + 1);
+  const menu = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    const nav = menu.current!;
+    const links = Array.from(nav.querySelectorAll('a'));
+    const last = links.at(-1)!;
+    if (links.length < 2) return;
+
+    // Keep the existing links at their former centre until the scene clears.
+    const gap = parseFloat(getComputedStyle(nav).columnGap);
+    const shift = (last.offsetWidth + gap) / 2;
+    nav.style.setProperty('--shift', shift + 'px');
+  }, [reached]);
+
   return (
     <header className={current === 0 ? 'site-header on-home' : 'site-header'}>
       <div className="shell header-inner">
         <span className="monogram" aria-hidden="true">S<i>M</i><Spark size={14} /></span>
-        {reached === stops.length - 1 ? (
-          <nav id="main-navigation" aria-label="Navigation principale">
-            {stops.map(({ id, label }, i) => (
-              <a key={id} href={'#' + id} aria-current={i === current ? 'page' : undefined}>
-                {label}
-              </a>
-            ))}
-          </nav>
-        ) : (
-          <div className="route-progress">
-            {current > 0 && (
-              <a className="route-back" href={'#' + stops[current - 1].id}>
-                ? {stops[current - 1].label}
-              </a>
-            )}
-            <span className="route-title">{stops[current].label}</span>
-            <div className="route-line" role="navigation" aria-label="?tapes de la visite">
-              {stops.map(({ id, label }, i) => i <= reached ? (
-                <a key={id} href={'#' + id} title={label} aria-label={label}
-                  aria-current={i === current ? 'page' : undefined} />
-              ) : <span key={id} aria-label="? d?couvrir" role="img" />)}
-            </div>
-            <span className="route-count">0{current + 1} <span>/ 0{stops.length}</span></span>
-          </div>
-        )}
+        <nav key={reached} ref={menu} id="main-navigation" aria-label="Navigation principale">
+          {visibleStops.map(({ id, label }, i) => (
+            <a key={id} href={'#' + id} aria-current={i === current ? 'page' : undefined}>
+              {label}
+            </a>
+          ))}
+        </nav>
       </div>
     </header>
   );

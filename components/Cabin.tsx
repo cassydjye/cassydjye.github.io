@@ -66,28 +66,30 @@ export function Cabin() {
           </g>
         ))}
       </g>
-      <g className="pendulum">
-        <path d="M110 3V25L91 52V70H129V52L110 25" stroke="#2c1b10" strokeWidth="7" strokeLinejoin="round" />
-        <path d="M108 3V24L89 51V68M127 65V52L111 29" stroke="#d3a26b" strokeWidth="1.5" />
-        <circle cx="110" cy="5" r="7" fill="#28160e" stroke="#d5aa77" />
-        <circle cx="110" cy="5" r="3" fill="url(#rim)" />
-        <path d="M78 68V61H142V68" fill="url(#copper)" stroke="#301c0e" strokeWidth="2" />
+      <g className="attention">
+        <g className="pendulum">
+          <path d="M110 3V25L91 52V70H129V52L110 25" stroke="#2c1b10" strokeWidth="7" strokeLinejoin="round" />
+          <path d="M108 3V24L89 51V68M127 65V52L111 29" stroke="#d3a26b" strokeWidth="1.5" />
+          <circle cx="110" cy="5" r="7" fill="#28160e" stroke="#d5aa77" />
+          <circle cx="110" cy="5" r="3" fill="url(#rim)" />
+          <path d="M78 68V61H142V68" fill="url(#copper)" stroke="#301c0e" strokeWidth="2" />
 
-        <use href="#cabin-flank" />
-        <use href="#cabin-flank" transform="translate(220 0) scale(-1 1)" />
-        <g className="door-left">
-          <use href="#cabin-door" />
-          <circle cx="76" cy="129" r="7" fill="#fff1bc" />
+          <use href="#cabin-flank" />
+          <use href="#cabin-flank" transform="translate(220 0) scale(-1 1)" />
+          <g className="door-left">
+            <use href="#cabin-door" />
+            <circle cx="76" cy="129" r="7" fill="#fff1bc" />
+          </g>
+          <g className="door-right">
+            <use href="#cabin-door" transform="translate(220 0) scale(-1 1)" />
+          </g>
+          <path d="M25 92Q14 91 17 83Q22 63 72 65H148Q198 63 203 83Q206 91 195 92Z" fill="url(#copper)" stroke="#301609" strokeWidth="2" />
+          <path d="M18 82H202L197 90H23Z" fill="#28140c" />
+          <path d="M23 78H196" stroke="url(#rim)" strokeWidth="4" />
+          <path d="M24 233H196L187 245Q182 250 155 250H65Q38 250 33 245Z" fill="url(#enamel)" stroke="#241308" strokeWidth="2" />
+          <path d="M25 235H195" stroke="url(#rim)" strokeWidth="4" />
+          <path d="M52 251H168" stroke="#221611" strokeWidth="6" strokeLinecap="round" />
         </g>
-        <g className="door-right">
-          <use href="#cabin-door" transform="translate(220 0) scale(-1 1)" />
-        </g>
-        <path d="M25 92Q14 91 17 83Q22 63 72 65H148Q198 63 203 83Q206 91 195 92Z" fill="url(#copper)" stroke="#301609" strokeWidth="2" />
-        <path d="M18 82H202L197 90H23Z" fill="#28140c" />
-        <path d="M23 78H196" stroke="url(#rim)" strokeWidth="4" />
-        <path d="M24 233H196L187 245Q182 250 155 250H65Q38 250 33 245Z" fill="url(#enamel)" stroke="#241308" strokeWidth="2" />
-        <path d="M25 235H195" stroke="url(#rim)" strokeWidth="4" />
-        <path d="M52 251H168" stroke="#221611" strokeWidth="6" strokeLinecap="round" />
       </g>
     </svg>
   );

@@ -67,23 +67,28 @@
   transition: transform .32s var(--ease);
 }
 .site-header nav a:is([aria-current], :hover, :focus-visible)::after { transform: scale(1); }
-@media (min-width: 761px) {
-  .site-header nav { margin-inline: auto; }
-  .header-inner:has(nav) .monogram { position: absolute; left: 0; }
-}
+.site-header nav { margin-inline: auto; }
+.header-inner .monogram { position: absolute; left: 0; }
+.site-header nav a { min-width: 44px; }
+.site-header nav a:not(:last-child) { animation: centre-menu .35s var(--ease) backwards; }
+.site-header nav a:last-child:not(:only-child) { animation: discover .35s ease-out backwards; }
+.journey[data-travelling] .site-header nav a { animation-play-state: paused; }
+@keyframes centre-menu { from { translate: var(--shift, 0) 0; } }
+@keyframes discover { from { opacity: 0; translate: 0 5px; } }
+
 @media (max-width: 760px) {
   .site-header nav {
-    flex: 1;
-    justify-content: space-between;
-    margin-left: clamp(40px, 9vw, 76px);
-    gap: 0;
+    gap: clamp(5px, 2vw, 15px);
     font-size: clamp(.74rem, 3.35vw, .9rem);
   }
 }
 @media (max-width: 520px) {
-  .header-inner:has(nav) .monogram { display: none; }
-  .header-inner:has(nav) { width: calc(100% - 8vw); }
-  .site-header nav { margin-left: 0; }
+  .header-inner { width: 96%; }
+  .header-inner .monogram { font-size: clamp(24px, 7vw, 34px); }
+  .header-inner .monogram svg { right: -9px; width: 9px; }
+}
+@media (max-width: 370px) {
+  .site-header nav { font-size: .68rem; gap: 2px; }
 }
 
 /* A single cable car lives in the landscape and travels with the visitor. */
@@ -119,7 +124,6 @@
 .roller { transform-origin: center; transform-box: fill-box; }
 .pendulum {
   transform-origin: 110px 5px;
-  animation: sway 5s ease-in-out infinite alternate;
 }
 .boarding {
   position: absolute;
@@ -166,7 +170,6 @@
   transform-origin: 62% 55%;
   animation: approach 1.3s ease-in forwards;
 }
-@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
 @keyframes swing {
   0%, 100% { transform: rotate(0); }
   33% { transform: rotate(-6deg); }

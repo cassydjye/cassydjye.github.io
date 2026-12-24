@@ -10,7 +10,14 @@ const scenes = {
 };
 
 function CueArrow() {
-  return <span className="cue-arrow" aria-hidden="true"><span>?</span></span>;
+  return (
+    <span className="cue-arrow" aria-hidden="true">
+      <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </svg>
+    </span>
+  );
 }
 
 export function NextStop({ to }: { to: keyof typeof scenes }) {
@@ -18,7 +25,7 @@ export function NextStop({ to }: { to: keyof typeof scenes }) {
   return (
     <div className="shell next-stop">
       <a href={'#' + to} data-scene={to}>
-        <div className="next-art" aria-hidden="true"><Artwork /></div>
+        <div className="next-art" aria-hidden="true"><div className="attention"><Artwork /></div></div>
         <div className="next-title">
           <span className="kicker">{cue}</span>
           <span>{label} <CueArrow /></span>

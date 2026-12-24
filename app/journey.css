@@ -32,51 +32,6 @@
 .portfolio > #top:has(.cableway[data-riding="opening"]) { display: contents; }
 .hero:has(.cableway[data-riding="opening"]) > :not(.cableway) { display: none; }
 
-.route-progress, .route-line {
-  display: flex;
-  align-items: center;
-}
-.route-progress {
-  margin-left: auto;
-  gap: 20px;
-  font-size: .9rem;
-  font-weight: 550;
-}
-.route-line > *, .route-back, .site-header nav a {
-  display: grid;
-  place-items: center;
-  min-width: 44px;
-  min-height: 44px;
-}
-.route-line > * { width: clamp(44px, 4vw, 72px); position: relative; }
-.route-line > *::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border: 1px solid;
-  border-radius: 50%;
-}
-.route-line > * + *::after {
-  content: '';
-  position: absolute;
-  right: calc(50% + 5px);
-  width: calc(100% - 10px);
-  height: 1px;
-  background: currentColor;
-  opacity: .4;
-}
-.route-line span { opacity: .55; }
-.route-line a::before { background: currentColor; }
-.route-line a:is(:hover, [aria-current])::before {
-  color: var(--accent);
-  outline: 1px solid;
-  outline-offset: 3px;
-}
-.site-header .route-back { white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
-.route-count { font-size: .81rem; font-variant-numeric: tabular-nums; letter-spacing: .07em; }
-.route-count span { color: #6a4b35; }
-.on-home .route-title { display: none; }
-
 .portfolio section:not(.hero) .section-inner { padding-bottom: clamp(48px, 5vw, 95px); }
 .next-stop { padding: 0 3.75% clamp(40px, 4vw, 88px); }
 .next-stop::before {
@@ -150,8 +105,6 @@
   .next-stop { padding-inline: 1.5%; }
 }
 @media (max-width: 760px) {
-  .route-progress { font-size: .8rem; gap: 13px; }
-  .route-count { font-size: .72rem; }
   .next-stop { padding: 0 0 36px; }
   .next-stop a { gap: clamp(12px, 4vw, 20px); }
   .next-stop .next-art { width: clamp(80px, 23vw, 120px); }
@@ -160,18 +113,7 @@
   .contact .contact-main { padding: clamp(50px, 11svh, 110px) 0; }
 }
 @media (max-width: 370px) {
-  .route-progress { gap: 9px; }
   .next-title .kicker { letter-spacing: .06em; font-size: .55rem; }
-}
-
-@media (max-width: 640px) {
-  .header-inner:has(.route-progress) { width: calc(100% - 24px); }
-  .header-inner:has(.route-back) .monogram, .route-title, .route-count { display: none; }
-  .route-progress:has(.route-back) { width: 100%; justify-content: space-between; gap: 0; }
-}
-@media (max-width: 330px) {
-  .header-inner:has(.route-progress) { width: calc(100% - 12px); }
-  .route-back { font-size: .73rem; }
 }
 
 [data-scene] { cursor: pointer; }
@@ -188,8 +130,6 @@
   transition: transform .28s;
 }
 .boarding .cue-arrow { font-size: 15px; }
-.cue-arrow span { animation: nudge 5s ease-in-out infinite; }
-@keyframes nudge { 0%, 86%, 100% { transform: none; } 93% { transform: translateX(2px); } }
 [data-scene]:is(:hover, :focus-visible) .cue-arrow { transform: translateX(4px); }
 .gondola::after { content: ''; position: absolute; inset: 100% 0 auto; height: 15px; }
 .boarding > span:first-child {
@@ -199,17 +139,34 @@
 .gondola:is(:hover, :focus-visible) .boarding > span:first-child { background-size: 100% 1px; }
 .cableway:not([data-riding]) .cabin { transition: transform .3s, filter .3s; }
 .cableway:not([data-riding]) .gondola:is(:hover, :focus-visible) .cabin {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   filter: drop-shadow(0 5px 5px #37170440);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .next-stop .clock-minute { animation: minute-tick 6s steps(1) infinite; }
-  @keyframes minute-tick { 50% { transform: rotate(54deg); } }
 }
 .next-stop .journal-cover { transition: transform .3s; }
 .next-stop a:is(:hover, :focus-visible) .journal-cover { transform: rotateY(-16deg); }
-.next-stop .journal, .next-stop .mail { animation: drift 6s ease-in-out infinite alternate; }
-@keyframes drift { to { translate: 0 -3px; rotate: 2deg; } }
+
+.next-art .attention { height: 100%; }
+[data-scene="about"] .attention { transform-origin: 50% 54%; }
+[data-scene="contact"] .attention { --tilt: 1.4deg; --shake: 3px; }
+.cabin .attention { transform-origin: 110px 5px; --shake: 0px; }
+@media (prefers-reduced-motion: no-preference) {
+  :where(.journey:not([data-travelling], [data-inactive])) [data-visible] .attention {
+    animation: attention-wiggle 5s 1.5s infinite ease-in-out;
+  }
+  .journey [data-scene]:is(:active, :focus-visible) .attention { animation: none; }
+}
+@media (hover: hover) {
+  .journey [data-scene]:hover .attention { animation: none; }
+}
+@keyframes attention-wiggle {
+  0%, 11%, 100% { transform: none; }
+  1.6% { transform: translateX(calc(-1 * var(--shake, 2px))) rotate(calc(-1 * var(--tilt, 3deg))); }
+  3.2% { transform: translateX(var(--shake, 2px)) rotate(var(--tilt, 3deg)); }
+  4.8% { transform: translateX(calc(-.8 * var(--shake, 2px))) rotate(calc(-.8 * var(--tilt, 3deg))); }
+  6.4% { transform: translateX(calc(.6 * var(--shake, 2px))) rotate(calc(.6 * var(--tilt, 3deg))); }
+  8% { transform: translateX(calc(-.4 * var(--shake, 2px))) rotate(-1deg); }
+  9.6% { transform: translateX(calc(.2 * var(--shake, 2px))) rotate(.5deg); }
+}
 .about-visual img { height: auto; object-position: 50% 86%; }
 .scene-layer.notebook { background: var(--paper); backdrop-filter: none; }
 .paper-edge {

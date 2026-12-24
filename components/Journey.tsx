@@ -68,6 +68,24 @@ export function Journey({ children }: { children: ReactNode }) {
   }, [current]);
 
   useEffect(() => {
+    const root = journey.current!;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.toggleAttribute('data-visible', entry.intersectionRatio >= .65);
+      }
+    }, { threshold: .65 });
+    root.querySelectorAll('.gondola, .next-art').forEach(node => observer.observe(node));
+
+    const updateVisibility = () => root.toggleAttribute('data-inactive', document.hidden);
+    updateVisibility();
+    document.addEventListener('visibilitychange', updateVisibility);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       entries.forEach(({ target, isIntersecting }) => {
         if (isIntersecting) {
